@@ -5,12 +5,12 @@ metadata:
   labels:
     app: db
   name: postgres-service
-  namespace: prod
+  namespace: backend
 spec:
   ports:
   - name: postgress
-    port: 5432
+    port: 5433
     protocol: TCP
-    targetPort: 5433
+    targetPort: 5432
   selector:
     app: db

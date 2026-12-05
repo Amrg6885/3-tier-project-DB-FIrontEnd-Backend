@@ -4,7 +4,7 @@ metadata:
   labels:
     app: backend
   name: backend
-  namespace: prod
+  namespace: backend
 spec:
   replicas: 2
   selector:
@@ -15,8 +15,9 @@ spec:
       labels:
         app: backend
     spec:
+      serviceAccountName: backend-sa
       containers:
-      - image: backend:v1
+      - image: amrg6885/backend:v1
         name: 3-tire-project
         ports: 
         - containerPort: 8080
@@ -25,15 +26,3 @@ spec:
             name: db-secret
         - configMapRef:
             name: db-config
-        livenessProbe:
-          httpGet:
-           path: /healthz
-           port: 8080
-          initialDelaySeconds: 30
-          periodSeconds: 10
-        readinessProbe:
-          httpGet:  
-           path: /readyz
-           port: 8080
-          initialDelaySeconds: 30
-          periodSeconds: 10        
